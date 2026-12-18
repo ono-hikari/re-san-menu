@@ -1,10 +1,8 @@
 /**
  * Re:San モバイルメニュー データファイル
  * --------------------------------------------------
- * 昼メニュー（Lunch / Toast / Pizza / Dessert / Coffee Jelly）および
- * ドリンク・夜メニュー（珈琲 / 紅茶 / クリームソーダ / すもも / 夜メニュー / カクテル / アルコール）
- * をすべて収録しています。
- * 価格変更や売り切れ（soldOut: true）はこのファイルを編集してください。
+ * 昼メニュー・夜メニュー・ドリンク・お酒をすべて収録しています。
+ * 大盛り・特盛・テイクアウト容器代の設定もここで調整できます。
  */
 
 window.RESAN_CONFIG = {
@@ -31,6 +29,33 @@ window.RESAN_CONFIG = {
     en: "All Lunch & Toast items include a salad and are eligible for Drink & Dessert Sets. Alcoholic beverages are served only to guests aged 20 and over."
   },
   featuredItemId: "omurice"
+};
+
+window.RESAN_PRICING = {
+  containerFee: {
+    food: 100,
+    drink: 50
+  },
+  sizes: [
+    {
+      id: "regular",
+      eatInExtra: 0,
+      takeoutExtra: 0,
+      label: { ja: "通常（並盛）", en: "Regular" }
+    },
+    {
+      id: "large",
+      eatInExtra: 150,
+      takeoutExtra: 200,
+      label: { ja: "大盛り", en: "Large" }
+    },
+    {
+      id: "extra",
+      eatInExtra: 300,
+      takeoutExtra: 400,
+      label: { ja: "特盛", en: "Extra Large" }
+    }
+  ]
 };
 
 window.RESAN_CATEGORIES = [
@@ -89,7 +114,7 @@ window.RESAN_SETS = {
 };
 
 window.RESAN_ITEMS = [
-  // === Lunch Menu（サラダ付き）===
+  // === Lunch Menu（サラダ付き・大盛/特盛可・テイクアウト可）===
   {
     id: "omurice",
     category: "lunch",
@@ -101,7 +126,9 @@ window.RESAN_ITEMS = [
     price: 850,
     withSalad: true,
     setEligible: true,
-    takeoutOk: false,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: { ja: "人気メニュー", en: "Popular" },
     image: "images/omurice.jpg",
     icon: "omurice",
@@ -118,7 +145,9 @@ window.RESAN_ITEMS = [
     price: 850,
     withSalad: true,
     setEligible: true,
-    takeoutOk: false,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: null,
     image: "images/napolitan.jpg",
     icon: "napolitan",
@@ -135,7 +164,9 @@ window.RESAN_ITEMS = [
     price: 950,
     withSalad: true,
     setEligible: true,
-    takeoutOk: false,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: null,
     image: "images/curry-pasta.jpg",
     icon: "curry-pasta",
@@ -152,7 +183,9 @@ window.RESAN_ITEMS = [
     price: 1100,
     withSalad: true,
     setEligible: true,
-    takeoutOk: false,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: null,
     image: "images/doria.jpg",
     icon: "doria",
@@ -169,7 +202,9 @@ window.RESAN_ITEMS = [
     price: 1200,
     withSalad: true,
     setEligible: true,
-    takeoutOk: false,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: null,
     image: "images/seafood-doria.jpg",
     icon: "seafood-doria",
@@ -186,7 +221,9 @@ window.RESAN_ITEMS = [
     price: 1300,
     withSalad: true,
     setEligible: true,
-    takeoutOk: false,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: null,
     image: "images/curry-doria.jpg",
     icon: "curry-doria",
@@ -203,7 +240,9 @@ window.RESAN_ITEMS = [
     price: 750,
     withSalad: true,
     setEligible: true,
-    takeoutOk: false,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: null,
     image: "images/pilaf.jpg",
     icon: "pilaf",
@@ -220,7 +259,9 @@ window.RESAN_ITEMS = [
     price: 850,
     withSalad: true,
     setEligible: true,
-    takeoutOk: false,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: null,
     image: "images/curry-pilaf.jpg",
     icon: "curry-pilaf",
@@ -344,7 +385,8 @@ window.RESAN_ITEMS = [
     withSalad: false,
     setEligible: false,
     takeoutOk: true,
-    badge: { ja: "TAKEOUT OK!", en: "TAKEOUT OK!" },
+    takeoutType: "food",
+    badge: null,
     image: "images/mix-pizza.jpg",
     icon: "pizza-mix",
     soldOut: false
@@ -361,7 +403,8 @@ window.RESAN_ITEMS = [
     withSalad: false,
     setEligible: false,
     takeoutOk: true,
-    badge: { ja: "TAKEOUT OK!", en: "TAKEOUT OK!" },
+    takeoutType: "food",
+    badge: null,
     image: "images/honey-cheese-pizza.jpg",
     icon: "pizza-honey",
     soldOut: false
@@ -378,13 +421,14 @@ window.RESAN_ITEMS = [
     withSalad: false,
     setEligible: false,
     takeoutOk: true,
-    badge: { ja: "TAKEOUT OK!", en: "TAKEOUT OK!" },
+    takeoutType: "food",
+    badge: null,
     image: "images/curry-pizza.jpg",
     icon: "pizza-curry",
     soldOut: false
   },
 
-  // === 夜メニュー（Night Menu）===
+  // === 夜メニュー（Night Menu・大盛/特盛可・テイクアウト可）===
   {
     id: "night-teppan-omurice",
     category: "night",
@@ -395,6 +439,9 @@ window.RESAN_ITEMS = [
     },
     price: 950,
     isNight: true,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: { ja: "夜・鉄板", en: "Night Skillet" },
     image: "images/teppan-omurice.jpg",
     icon: "omurice",
@@ -410,6 +457,9 @@ window.RESAN_ITEMS = [
     },
     price: 950,
     isNight: true,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: { ja: "夜・鉄板", en: "Night Skillet" },
     image: "images/teppan-napolitan.jpg",
     icon: "napolitan",
@@ -425,6 +475,9 @@ window.RESAN_ITEMS = [
     },
     price: 850,
     isNight: true,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: { ja: "夜・鉄板", en: "Night Skillet" },
     image: "images/pilaf.jpg",
     icon: "pilaf",
@@ -440,6 +493,9 @@ window.RESAN_ITEMS = [
     },
     price: 950,
     isNight: true,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: { ja: "夜・鉄板", en: "Night Skillet" },
     image: "images/curry-pilaf.jpg",
     icon: "curry-pilaf",
@@ -455,6 +511,9 @@ window.RESAN_ITEMS = [
     },
     price: 1200,
     isNight: true,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: { ja: "夜メニュー", en: "Night Menu" },
     image: "images/doria.jpg",
     icon: "doria",
@@ -470,6 +529,9 @@ window.RESAN_ITEMS = [
     },
     price: 1400,
     isNight: true,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: { ja: "夜メニュー", en: "Night Menu" },
     image: "images/curry-doria.jpg",
     icon: "curry-doria",
@@ -485,13 +547,16 @@ window.RESAN_ITEMS = [
     },
     price: 1300,
     isNight: true,
+    sizeEligible: true,
+    takeoutOk: true,
+    takeoutType: "food",
     badge: { ja: "夜メニュー", en: "Night Menu" },
     image: "images/seafood-doria.jpg",
     icon: "seafood-doria",
     soldOut: false
   },
 
-  // === 珈琲メニュー（Caravan coffee & SPECIALTY COFFEE BEANS No.13）===
+  // === 珈琲メニュー（ドリンクテイクアウト可・容器代+¥50）===
   {
     id: "mild-blend",
     category: "coffee",
@@ -501,6 +566,8 @@ window.RESAN_ITEMS = [
       en: "Mellow richness with gentle sweetness and soft bitterness."
     },
     price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "Caravan", en: "Caravan" },
     icon: "coffee",
     soldOut: false
@@ -514,6 +581,8 @@ window.RESAN_ITEMS = [
       en: "Rich aroma with deep body and natural sweetness."
     },
     price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "Caravan", en: "Caravan" },
     icon: "coffee",
     soldOut: false
@@ -527,6 +596,8 @@ window.RESAN_ITEMS = [
       en: "Chocolate-like sweetness balanced with plum-like acidity."
     },
     price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "Caravan", en: "Caravan" },
     icon: "coffee",
     soldOut: false
@@ -541,6 +612,8 @@ window.RESAN_ITEMS = [
     },
     price: 700,
     temps: ["hot", "ice"],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "No.13 スペシャルティ", en: "No.13 Specialty" },
     icon: "coffee",
     soldOut: false
@@ -555,6 +628,8 @@ window.RESAN_ITEMS = [
     },
     price: 700,
     temps: ["hot", "ice"],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "No.13 スペシャルティ", en: "No.13 Specialty" },
     icon: "latte",
     soldOut: false
@@ -568,6 +643,8 @@ window.RESAN_ITEMS = [
       en: "Iced Specialty Coffee No.13 topped with a scoop of vanilla ice cream."
     },
     price: 850,
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "No.13 スペシャルティ", en: "No.13 Specialty" },
     icon: "coffee-jelly-float",
     soldOut: false
@@ -581,13 +658,14 @@ window.RESAN_ITEMS = [
       en: "Take home 100g of our Specialty Coffee Beans No.13."
     },
     price: 1300,
+    takeoutOk: false,
     badge: { ja: "豆販売 100g", en: "Beans 100g" },
     image: "images/coffee-beans.jpg",
     icon: "coffee",
     soldOut: false
   },
 
-  // === 紅茶メニュー（NINA'S PARIS）===
+  // === 紅茶メニュー（NINA'S PARIS・テイクアウト可）===
   {
     id: "ninas-earl-grey",
     category: "tea",
@@ -601,6 +679,8 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -618,6 +698,8 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -635,6 +717,8 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -652,6 +736,8 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -669,6 +755,8 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -686,12 +774,14 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
   },
 
-  // === フロート・すももドリンク ===
+  // === フロート・すももドリンク（ノンアル3品テイクアウト可）===
   {
     id: "cream-soda-5colors",
     category: "float",
@@ -708,6 +798,8 @@ window.RESAN_ITEMS = [
       { id: "blue", price: 680, label: { ja: "青", en: "Blue" } },
       { id: "purple", price: 680, label: { ja: "紫", en: "Purple" } }
     ],
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "赤・黄・緑・青・紫", en: "5 Colors" },
     image: "images/cream-soda.jpg",
     icon: "cream-soda",
@@ -722,6 +814,8 @@ window.RESAN_ITEMS = [
       en: "Sweet-tart house-pickled plum syrup cream soda topped with ice cream."
     },
     price: null,
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "季節・すもも", en: "Plum Special" },
     image: "images/sumomo-cream-soda.jpg",
     icon: "cream-soda",
@@ -736,6 +830,8 @@ window.RESAN_ITEMS = [
       en: "Refreshing sparkling plum soda made with pickled plum syrup."
     },
     price: null,
+    takeoutOk: true,
+    takeoutType: "drink",
     badge: { ja: "季節・すもも", en: "Plum Special" },
     image: "images/sumomo-soda.jpg",
     icon: "cream-soda",
@@ -751,6 +847,7 @@ window.RESAN_ITEMS = [
     },
     price: null,
     isAlcohol: true,
+    takeoutOk: false,
     badge: { ja: "お酒・すもも", en: "Alcohol / Plum" },
     image: "images/sumomo-sour.jpg",
     icon: "cocktail",
@@ -823,6 +920,8 @@ window.RESAN_ITEMS = [
     icon: "ice-cream",
     soldOut: false
   },
+
+  // === Coffee Jelly ===
   {
     id: "coffee-jelly",
     category: "jelly",

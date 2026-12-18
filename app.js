@@ -2,6 +2,7 @@
   "use strict";
 
   const CONFIG = window.RESAN_CONFIG;
+  const PRICING = window.RESAN_PRICING;
   const CATEGORIES = window.RESAN_CATEGORIES;
   const SETS = window.RESAN_SETS;
   const ITEMS = window.RESAN_ITEMS;
@@ -11,6 +12,13 @@
       kicker: "MOBILE MENU",
       featuredLabel: "当店人気メニュー",
       featuredCta: "セットも選べる →",
+      promoPill: "TAKEOUT & 大盛り",
+      promoTitle: "ランチ・夜メニュー 大盛り＆テイクアウト案内",
+      promoEatInTitle: "🍽️ 店内ご飲食（ランチ・夜）",
+      promoEatInText: "大盛り +¥150 ／ 特盛 +¥300",
+      promoTakeoutTitle: "🥡 テイクアウト（ランチ・夜・ピザ・ドリンク）",
+      promoTakeoutText: "大盛り +¥200 ／ 特盛 +¥400",
+      promoContainerText: "容器代：お食事 +¥100 ／ 飲み物 +¥50",
       filterAll: "すべて",
       filterSet: "☕ セット対象",
       filterSalad: "🥗 サラダ付き",
@@ -43,8 +51,11 @@
       hot: "HOT（ホット）",
       ice: "ICE（アイス）",
       takeoutOptionLabel: "ご利用方法",
-      eatIn: "店内で食べる",
-      takeout: "テイクアウト",
+      eatIn: "店内（+¥0）",
+      takeoutWithFee: "テイクアウト（容器代 +",
+      sizeOptionLabel: "サイズ（ランチ・夜メニュー）",
+      eatInShort: "店内",
+      takeoutShort: "テイクアウト",
       drinkSetLabel: "ドリンクセット（+¥250・任意）",
       drinkNone: "付けない",
       drinkUpgradeLabel: "珈琲・紅茶のグレードアップ（任意）",
@@ -66,6 +77,13 @@
       kicker: "MOBILE MENU",
       featuredLabel: "House Favorite",
       featuredCta: "Add Drink/Dessert Set →",
+      promoPill: "TAKEOUT & SIZE UP",
+      promoTitle: "Lunch & Night Size-Up & Takeout Guide",
+      promoEatInTitle: "🍽️ Dine-in (Lunch & Night)",
+      promoEatInText: "Large +¥150 / Extra Large +¥300",
+      promoTakeoutTitle: "🥡 Takeout (Lunch, Night, Pizza & Drinks)",
+      promoTakeoutText: "Large +¥200 / Extra Large +¥400",
+      promoContainerText: "Container fee: Food +¥100 / Drink +¥50",
       filterAll: "All",
       filterSet: "☕ Set Eligible",
       filterSalad: "🥗 With Salad",
@@ -98,8 +116,11 @@
       hot: "HOT",
       ice: "ICE",
       takeoutOptionLabel: "Dining preference",
-      eatIn: "Dine-in",
-      takeout: "Takeout",
+      eatIn: "Dine-in (+¥0)",
+      takeoutWithFee: "Takeout (Container +",
+      sizeOptionLabel: "Portion size (Lunch & Night)",
+      eatInShort: "Dine-in",
+      takeoutShort: "Takeout",
       drinkSetLabel: "Drink Set (+¥250, optional)",
       drinkNone: "None",
       drinkUpgradeLabel: "Drink upgrade (optional)",
@@ -276,6 +297,7 @@
     activeItem: null,
     selectedVariantId: null,
     selectedTemp: null,
+    selectedSizeId: null,
     selectedTakeout: false,
     selectedDrinkId: null,
     selectedUpgradeId: "none",
@@ -313,6 +335,13 @@
     featuredDesc: document.getElementById("featuredDesc"),
     featuredPrice: document.getElementById("featuredPrice"),
     featuredCta: document.getElementById("featuredCta"),
+    promoPill: document.getElementById("promoPill"),
+    promoTitle: document.getElementById("promoTitle"),
+    promoEatInTitle: document.getElementById("promoEatInTitle"),
+    promoEatInText: document.getElementById("promoEatInText"),
+    promoTakeoutTitle: document.getElementById("promoTakeoutTitle"),
+    promoTakeoutText: document.getElementById("promoTakeoutText"),
+    promoContainerText: document.getElementById("promoContainerText"),
     categoryTabs: document.getElementById("categoryTabs"),
     filterRow: document.getElementById("filterRow"),
     filterAll: document.getElementById("filterAll"),
@@ -364,6 +393,9 @@
     takeoutOptionGroup: document.getElementById("takeoutOptionGroup"),
     takeoutOptionLabel: document.getElementById("takeoutOptionLabel"),
     takeoutOptionPills: document.getElementById("takeoutOptionPills"),
+    sizeOptionGroup: document.getElementById("sizeOptionGroup"),
+    sizeOptionLabel: document.getElementById("sizeOptionLabel"),
+    sizeOptionPills: document.getElementById("sizeOptionPills"),
     drinkSetGroup: document.getElementById("drinkSetGroup"),
     drinkSetLabel: document.getElementById("drinkSetLabel"),
     drinkSetPills: document.getElementById("drinkSetPills"),
@@ -433,6 +465,14 @@
     document.querySelectorAll("[data-lang-label]").forEach((node) => {
       node.classList.toggle("active", node.dataset.langLabel === lang);
     });
+
+    el.promoPill.textContent = t("promoPill");
+    el.promoTitle.textContent = t("promoTitle");
+    el.promoEatInTitle.textContent = t("promoEatInTitle");
+    el.promoEatInText.textContent = t("promoEatInText");
+    el.promoTakeoutTitle.textContent = t("promoTakeoutTitle");
+    el.promoTakeoutText.textContent = t("promoTakeoutText");
+    el.promoContainerText.textContent = t("promoContainerText");
 
     el.filterAll.textContent = t("filterAll");
     el.filterSet.textContent = t("filterSet");
@@ -572,12 +612,18 @@
     } else if (item.badge && item.badge[lang]) {
       const badge = document.createElement("span");
       let badgeCls = "item-badge";
-      if (item.takeoutOk) badgeCls += " is-takeout";
-      else if (item.isNight) badgeCls += " is-night";
+      if (item.isNight) badgeCls += " is-night";
       else if (item.isAlcohol) badgeCls += " is-alcohol";
       badge.className = badgeCls;
       badge.textContent = item.badge[lang];
       topTags.appendChild(badge);
+    }
+
+    if (item.takeoutOk) {
+      const takeoutBadge = document.createElement("span");
+      takeoutBadge.className = "item-badge is-takeout";
+      takeoutBadge.textContent = t("takeoutBadge");
+      topTags.appendChild(takeoutBadge);
     }
 
     if (item.withSalad) {
@@ -624,6 +670,7 @@
       if (item.soldOut) return;
       if (
         item.setEligible ||
+        item.sizeEligible ||
         (item.variants && item.variants.length > 0) ||
         (item.temps && item.temps.length > 0) ||
         item.takeoutOk
@@ -634,6 +681,7 @@
           item,
           variantId: null,
           temp: null,
+          sizeId: null,
           takeout: false,
           drinkId: null,
           upgradeId: "none",
@@ -681,12 +729,14 @@
         note.className = "section-note-pill";
         note.textContent = t("saladBadge");
         titleWrap.appendChild(note);
-      } else if (cat.id === "pizza") {
-        const note = document.createElement("span");
-        note.className = "section-note-pill is-takeout";
-        note.textContent = t("takeoutBadge");
-        titleWrap.appendChild(note);
-      } else if (cat.id === "night") {
+      }
+      if (cat.id === "lunch" || cat.id === "pizza" || cat.id === "night" || cat.id === "coffee" || cat.id === "tea" || cat.id === "float") {
+        const takeoutPill = document.createElement("span");
+        takeoutPill.className = "section-note-pill is-takeout";
+        takeoutPill.textContent = t("takeoutBadge");
+        titleWrap.appendChild(takeoutPill);
+      }
+      if (cat.id === "night") {
         const note = document.createElement("span");
         note.className = "section-note-pill is-night";
         note.textContent = t("nightBadge");
@@ -715,6 +765,20 @@
     el.emptyState.classList.toggle("hidden", totalRendered > 0);
   }
 
+  function getContainerFee(item, takeout) {
+    if (!takeout || !item || !item.takeoutOk) return 0;
+    return item.takeoutType === "drink"
+      ? PRICING.containerFee.drink
+      : PRICING.containerFee.food;
+  }
+
+  function getSizeExtra(item, sizeId, takeout) {
+    if (!item || !item.sizeEligible || !sizeId) return 0;
+    const sizeObj = PRICING.sizes.find((s) => s.id === sizeId);
+    if (!sizeObj) return 0;
+    return takeout ? sizeObj.takeoutExtra : sizeObj.eatInExtra;
+  }
+
   function computeActiveSheetTotal() {
     const item = state.activeItem;
     if (!item) return 0;
@@ -725,6 +789,9 @@
       const variant = item.variants.find((v) => v.id === state.selectedVariantId) || item.variants[0];
       total = variant.price;
     }
+
+    total += getContainerFee(item, state.selectedTakeout);
+    total += getSizeExtra(item, state.selectedSizeId, state.selectedTakeout);
 
     if (item.setEligible && state.selectedDrinkId) {
       total += SETS.drinkBasePrice;
@@ -756,10 +823,36 @@
     }
   }
 
+  function renderSizeOptionsInSheet(item) {
+    const lang = state.lang;
+    if (!item.sizeEligible) {
+      el.sizeOptionGroup.classList.add("hidden");
+      return;
+    }
+    el.sizeOptionGroup.classList.remove("hidden");
+    el.sizeOptionLabel.textContent = t("sizeOptionLabel");
+    el.sizeOptionPills.replaceChildren();
+
+    PRICING.sizes.forEach((sizeObj) => {
+      const extra = state.selectedTakeout ? sizeObj.takeoutExtra : sizeObj.eatInExtra;
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "option-pill" + (state.selectedSizeId === sizeObj.id ? " selected" : "");
+      pill.textContent = extra > 0 ? `${sizeObj.label[lang]} (+${formatYen(extra)})` : sizeObj.label[lang];
+      pill.addEventListener("click", () => {
+        state.selectedSizeId = sizeObj.id;
+        renderSizeOptionsInSheet(item);
+        updateDetailPriceAndButton();
+      });
+      el.sizeOptionPills.appendChild(pill);
+    });
+  }
+
   function openDetailSheet(item) {
     state.activeItem = item;
     state.selectedVariantId = item.variants && item.variants.length > 0 ? item.variants[0].id : null;
     state.selectedTemp = item.temps && item.temps.length > 0 ? item.temps[0] : null;
+    state.selectedSizeId = item.sizeEligible ? "regular" : null;
     state.selectedTakeout = false;
     state.selectedDrinkId = null;
     state.selectedUpgradeId = "none";
@@ -777,12 +870,17 @@
     } else if (item.badge && item.badge[lang]) {
       const b = document.createElement("span");
       let cls = "item-badge";
-      if (item.takeoutOk) cls += " is-takeout";
-      else if (item.isNight) cls += " is-night";
+      if (item.isNight) cls += " is-night";
       else if (item.isAlcohol) cls += " is-alcohol";
       b.className = cls;
       b.textContent = item.badge[lang];
       el.detailBadges.appendChild(b);
+    }
+    if (item.takeoutOk) {
+      const tk = document.createElement("span");
+      tk.className = "item-badge is-takeout";
+      tk.textContent = t("takeoutBadge");
+      el.detailBadges.appendChild(tk);
     }
     if (item.withSalad) {
       const s = document.createElement("span");
@@ -841,12 +939,13 @@
 
     // テイクアウト選択
     if (item.takeoutOk) {
+      const fee = getContainerFee(item, true);
       el.takeoutOptionGroup.classList.remove("hidden");
       el.takeoutOptionLabel.textContent = t("takeoutOptionLabel");
       el.takeoutOptionPills.replaceChildren();
       [
         { value: false, label: t("eatIn") },
-        { value: true, label: t("takeout") }
+        { value: true, label: `${t("takeoutWithFee")}${formatYen(fee)}）` }
       ].forEach((opt) => {
         const pill = document.createElement("button");
         pill.type = "button";
@@ -857,12 +956,17 @@
           el.takeoutOptionPills.querySelectorAll(".option-pill").forEach((p, idx) => {
             p.classList.toggle("selected", (idx === 1) === opt.value);
           });
+          renderSizeOptionsInSheet(item);
+          updateDetailPriceAndButton();
         });
         el.takeoutOptionPills.appendChild(pill);
       });
     } else {
       el.takeoutOptionGroup.classList.add("hidden");
     }
+
+    // サイズ選択（ランチ・夜メニュー）
+    renderSizeOptionsInSheet(item);
 
     // セット選択（ランチ・トースト）
     if (item.setEligible) {
@@ -973,6 +1077,8 @@
       const v = item.variants.find((x) => x.id === entry.variantId);
       if (v) price = v.price;
     }
+    price += getContainerFee(item, entry.takeout);
+    price += getSizeExtra(item, entry.sizeId, entry.takeout);
     if (entry.drinkId) {
       price += SETS.drinkBasePrice;
       const u = SETS.drinkUpgrades.find((x) => x.id === entry.upgradeId);
@@ -985,11 +1091,12 @@
     return { found: true, price };
   }
 
-  function addMemoEntry({ item, variantId, temp, takeout, drinkId, upgradeId, dessertId }) {
+  function addMemoEntry({ item, variantId, temp, sizeId, takeout, drinkId, upgradeId, dessertId }) {
     const key = [
       item.id,
       variantId || "base",
       temp || "notemp",
+      sizeId || "nosize",
       takeout ? "takeout" : "eatin",
       drinkId || "nodrink",
       upgradeId || "none",
@@ -1005,6 +1112,7 @@
         itemId: item.id,
         variantId: variantId || null,
         temp: temp || null,
+        sizeId: sizeId || null,
         takeout: Boolean(takeout),
         drinkId: drinkId || null,
         upgradeId: upgradeId || "none",
@@ -1101,7 +1209,19 @@
         details.push(t(entry.temp));
       }
       if (item.takeoutOk) {
-        details.push(entry.takeout ? t("takeout") : t("eatIn"));
+        if (entry.takeout) {
+          const fee = getContainerFee(item, true);
+          details.push(`${t("takeoutShort")}（+${formatYen(fee)}）`);
+        } else {
+          details.push(t("eatInShort"));
+        }
+      }
+      if (item.sizeEligible && entry.sizeId) {
+        const sObj = PRICING.sizes.find((s) => s.id === entry.sizeId);
+        const sExtra = getSizeExtra(item, entry.sizeId, entry.takeout);
+        if (sObj) {
+          details.push(sExtra > 0 ? `${sObj.label[lang]} (+${formatYen(sExtra)})` : sObj.label[lang]);
+        }
       }
       if (entry.drinkId) {
         const d = SETS.drinks.find((x) => x.id === entry.drinkId);
@@ -1219,6 +1339,7 @@
         item: state.activeItem,
         variantId: state.selectedVariantId,
         temp: state.selectedTemp,
+        sizeId: state.selectedSizeId,
         takeout: state.selectedTakeout,
         drinkId: state.selectedDrinkId,
         upgradeId: state.selectedUpgradeId,

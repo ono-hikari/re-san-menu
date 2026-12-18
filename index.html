@@ -56,6 +56,27 @@
       </button>
     </section>
 
+    <!-- 大盛り・特盛・テイクアウト案内バナー -->
+    <section class="promo-banner-section" aria-label="サイズアップ・テイクアウトのご案内">
+      <div class="promo-banner">
+        <div class="promo-banner-head">
+          <span class="promo-pill" id="promoPill">TAKEOUT &amp; SIZE UP</span>
+          <h2 class="promo-title" id="promoTitle">ランチ・夜メニュー 大盛り＆テイクアウト案内</h2>
+        </div>
+        <div class="promo-grid">
+          <div class="promo-box">
+            <p class="promo-box-title" id="promoEatInTitle">🍽️ 店内（ランチ・夜）</p>
+            <p class="promo-box-text" id="promoEatInText">大盛り <strong>+¥150</strong> ／ 特盛 <strong>+¥300</strong></p>
+          </div>
+          <div class="promo-box">
+            <p class="promo-box-title" id="promoTakeoutTitle">🥡 テイクアウト</p>
+            <p class="promo-box-text" id="promoTakeoutText">大盛り <strong>+¥200</strong> ／ 特盛 <strong>+¥400</strong></p>
+            <p class="promo-box-sub" id="promoContainerText">容器代：お食事 +¥100 ／ 飲み物 +¥50</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- スティッキーナビ -->
     <nav class="sticky-nav" aria-label="メニューカテゴリ">
       <div class="category-tabs" id="categoryTabs" role="tablist"></div>
@@ -178,10 +199,16 @@
           <div class="option-pills" id="tempOptionPills"></div>
         </div>
 
-        <!-- テイクアウト選択（ピザメニュー） -->
+        <!-- ご利用方法（店内 / テイクアウト） -->
         <div class="detail-option-group hidden" id="takeoutOptionGroup">
           <p class="option-label" id="takeoutOptionLabel">ご利用方法</p>
           <div class="option-pills" id="takeoutOptionPills"></div>
+        </div>
+
+        <!-- サイズ選択（並盛 / 大盛り / 特盛） -->
+        <div class="detail-option-group hidden" id="sizeOptionGroup">
+          <p class="option-label" id="sizeOptionLabel">サイズをお選びください</p>
+          <div class="option-pills" id="sizeOptionPills"></div>
         </div>
 
         <!-- ドリンクセット選択（ランチ・トースト） -->
