@@ -399,6 +399,11 @@ button {
   color: var(--accent-pizza);
 }
 
+.section-note-pill.is-night {
+  background: #e2ece8;
+  color: #164f3c;
+}
+
 .section-count {
   font-size: 12px;
   color: var(--ink-muted);
@@ -484,6 +489,23 @@ button {
 .item-badge.is-salad {
   background: var(--accent-salad-soft);
   color: var(--accent-salad);
+}
+
+.item-badge.is-night {
+  background: #e2ece8;
+  color: #164f3c;
+}
+
+.item-badge.is-alcohol {
+  background: #f3e4eb;
+  color: #7d264d;
+}
+
+.card-price.is-tbd {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-cocoa-dark);
 }
 
 .item-badge.sold-out {

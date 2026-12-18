@@ -15,8 +15,13 @@
       filterSet: "☕ セット対象",
       filterSalad: "🥗 サラダ付き",
       filterTakeout: "🥡 TAKEOUT OK",
+      filterNight: "🌙 夜メニュー",
+      filterAlcohol: "🍸 お酒・カクテル",
       saladBadge: "サラダ付き",
       takeoutBadge: "TAKEOUT OK!",
+      nightBadge: "鉄板・ドリア",
+      alcoholBadge: "20歳以上",
+      priceTbd: "店頭にてご確認ください",
       quickAdd: "+ メモ",
       soldOut: "本日完売",
       itemCountSuffix: "品",
@@ -34,6 +39,9 @@
       memoBarLabel: "注文メモを見る",
       memoBarSub: "スタッフに見せてそのままご注文できます",
       variantOptionLabel: "内容をお選びください",
+      tempOptionLabel: "温度をお選びください",
+      hot: "HOT（ホット）",
+      ice: "ICE（アイス）",
       takeoutOptionLabel: "ご利用方法",
       eatIn: "店内で食べる",
       takeout: "テイクアウト",
@@ -46,6 +54,7 @@
       memoSheetTitle: "ご注文メモ",
       memoSheetHint: "こちらの画面をスタッフにお見せいただくか、口頭でお伝えください。",
       memoTotalLabel: "合計",
+      memoTbdSuffix: "（+店頭確認品あり）",
       clearMemo: "メモを空にする",
       doneMemo: "メニューに戻る",
       addedToast: "をメモに追加しました",
@@ -61,8 +70,13 @@
       filterSet: "☕ Set Eligible",
       filterSalad: "🥗 With Salad",
       filterTakeout: "🥡 TAKEOUT OK",
+      filterNight: "🌙 Night Menu",
+      filterAlcohol: "🍸 Alcohol & Cocktails",
       saladBadge: "With Salad",
       takeoutBadge: "TAKEOUT OK!",
+      nightBadge: "Skillet & Doria",
+      alcoholBadge: "20+ Only",
+      priceTbd: "Ask staff for price",
       quickAdd: "+ Memo",
       soldOut: "Sold Out",
       itemCountSuffix: "items",
@@ -80,6 +94,9 @@
       memoBarLabel: "View Order Memo",
       memoBarSub: "Show this screen to our staff to order",
       variantOptionLabel: "Choose option",
+      tempOptionLabel: "Select temperature",
+      hot: "HOT",
+      ice: "ICE",
       takeoutOptionLabel: "Dining preference",
       eatIn: "Dine-in",
       takeout: "Takeout",
@@ -92,6 +109,7 @@
       memoSheetTitle: "Order Memo",
       memoSheetHint: "Please show this screen to our staff or place your order verbally.",
       memoTotalLabel: "Total",
+      memoTbdSuffix: " (+ ask staff)",
       clearMemo: "Clear Memo",
       doneMemo: "Back to Menu",
       addedToast: "added to memo",
@@ -101,145 +119,153 @@
     }
   };
 
-  // アップロード画像メニューの各料理に対応したレトロSVGイラスト
+  // 写真がないドリンク・テキストメニューおよびフォールバック用のSVGイラスト
   const ICONS = {
     omurice: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="32" cy="43" rx="25" ry="12" fill="#FFFDF9" stroke="#3A2518" stroke-width="2.2"/>
-      <path d="M18 27C22 21 38 20 45 26" stroke="#5E8C4A" stroke-width="4" stroke-linecap="round"/>
       <ellipse cx="32" cy="39" rx="18" ry="9.5" fill="#F4C446" stroke="#8C591E" stroke-width="2"/>
       <path d="M25 34C29 31 35 32 39 36C37 41 28 42 25 34Z" fill="#C93126"/>
     </svg>`,
     napolitan: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="32" cy="39" rx="23" ry="13" fill="#C9C5BE" stroke="#3A2518" stroke-width="2.2"/>
       <ellipse cx="32" cy="38" rx="18" ry="9.5" fill="#D94B27"/>
-      <path d="M19 37C24 32 29 41 34 36C39 31 43 40 46 36" stroke="#F6A24C" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="26" cy="35" r="2.2" fill="#3E7A40"/><circle cx="38" cy="35" r="2.2" fill="#A62B1E"/>
     </svg>`,
     "curry-pasta": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="32" cy="39" rx="23" ry="13" fill="#C9C5BE" stroke="#3A2518" stroke-width="2.2"/>
       <ellipse cx="32" cy="38" rx="18" ry="9.5" fill="#B56A20"/>
-      <path d="M19 37C24 32 29 41 34 36C39 31 43 40 46 36" stroke="#E5A948" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="27" cy="35" r="2.2" fill="#3E7A40"/><circle cx="37" cy="36" r="2" fill="#7D3516"/>
     </svg>`,
     doria: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="11" y="42" width="42" height="7" rx="3" fill="#7A4C32" stroke="#3A2518" stroke-width="2"/>
       <ellipse cx="32" cy="35" rx="20" ry="10" fill="#FFFDF7" stroke="#3A2518" stroke-width="2.2"/>
       <ellipse cx="32" cy="34" rx="16" ry="7.5" fill="#F2CA6B"/>
-      <path d="M23 33C26 30 30 34 34 31C37 29 40 33 42 32" stroke="#C86A22" stroke-width="2.2" stroke-linecap="round"/>
     </svg>`,
     "seafood-doria": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="32" cy="38" rx="22" ry="12" fill="#FFFDF7" stroke="#3A2518" stroke-width="2.2"/>
       <ellipse cx="32" cy="37" rx="18" ry="9" fill="#F7D57E"/>
-      <path d="M25 34C25 31 29 30 31 33C31 35 28 36 26 35" stroke="#E06343" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="38" cy="35" r="2.5" fill="#D97324"/>
     </svg>`,
     "curry-doria": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="11" y="42" width="42" height="7" rx="3" fill="#7A4C32" stroke="#3A2518" stroke-width="2"/>
       <ellipse cx="32" cy="35" rx="20" ry="10" fill="#FFFDF7" stroke="#3A2518" stroke-width="2.2"/>
       <ellipse cx="32" cy="34" rx="16" ry="7.5" fill="#C97B2B"/>
-      <ellipse cx="32" cy="33" rx="10" ry="4.5" fill="#F5D56E"/>
     </svg>`,
     pilaf: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="32" cy="41" rx="23" ry="11" fill="#FFFDF9" stroke="#3A2518" stroke-width="2.2"/>
       <path d="M17 39C19 29 45 29 47 39Z" fill="#EFE0BA" stroke="#9D7A40" stroke-width="1.8"/>
-      <circle cx="28" cy="34" r="2.3" fill="#E36E52"/><circle cx="36" cy="35" r="2.3" fill="#E36E52"/>
-      <circle cx="32" cy="31" r="1.6" fill="#4D8A49"/>
     </svg>`,
     "curry-pilaf": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="32" cy="41" rx="23" ry="11" fill="#FFFDF9" stroke="#3A2518" stroke-width="2.2"/>
       <path d="M17 39C19 29 45 29 47 39Z" fill="#C98A32" stroke="#7A4C18" stroke-width="1.8"/>
-      <circle cx="28" cy="34" r="1.7" fill="#4D8A49"/><circle cx="36" cy="35" r="1.7" fill="#D95E38"/>
     </svg>`,
     "toast-butter": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="32" cy="47" rx="22" ry="7" fill="#FFFDF9" stroke="#3A2518" stroke-width="2"/>
       <path d="M18 24C18 19 23 17 32 17C41 17 46 19 46 24V44H18V24Z" fill="#E8B978" stroke="#8C5320" stroke-width="2.4"/>
       <rect x="27" y="27" width="10" height="8" rx="1.5" fill="#FCE271" stroke="#8C5320" stroke-width="1.5"/>
     </svg>`,
     "toast-hamegg": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 22C18 18 23 16 32 16C41 16 46 18 46 22V46H18V22Z" fill="#E8B978" stroke="#8C5320" stroke-width="2.4"/>
-      <ellipse cx="32" cy="33" rx="10" ry="8" fill="#F29E9E"/>
-      <ellipse cx="32" cy="32" rx="9" ry="7" fill="#FFFDF9" stroke="#D5C8B8" stroke-width="1.5"/>
       <circle cx="32" cy="31" r="4.2" fill="#F59E1D"/>
     </svg>`,
     "toast-cheese": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 22C18 18 23 16 32 16C41 16 46 18 46 22V46H18V22Z" fill="#E8B978" stroke="#8C5320" stroke-width="2.4"/>
-      <ellipse cx="32" cy="33" rx="10" ry="8" fill="#F29E9E"/>
-      <rect x="23" y="25" width="18" height="15" rx="3" fill="#FAD46B" stroke="#C98D26" stroke-width="1.5"/>
+      <rect x="23" y="25" width="18" height="15" rx="3" fill="#FAD46B"/>
     </svg>`,
     "toast-cinnamon": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 22C18 18 23 16 32 16C41 16 46 18 46 22V46H18V22Z" fill="#D19456" stroke="#7A441A" stroke-width="2.4"/>
-      <rect x="22" y="24" width="20" height="17" rx="2" fill="#9E5624" opacity="0.65"/>
-      <circle cx="28" cy="30" r="1.2" fill="#54270C"/><circle cx="35" cy="34" r="1.2" fill="#54270C"/><circle cx="31" cy="37" r="1.2" fill="#54270C"/>
     </svg>`,
     "toast-pizza": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 22C18 18 23 16 32 16C41 16 46 18 46 22V46H18V22Z" fill="#E8B978" stroke="#8C5320" stroke-width="2.4"/>
       <rect x="22" y="24" width="20" height="17" rx="2" fill="#F6D063"/>
-      <circle cx="28" cy="30" r="3" fill="#4B8F4C" stroke="#2F5E30" stroke-width="1.5"/>
-      <circle cx="36" cy="35" r="2.5" fill="#D94B38"/>
     </svg>`,
     "toast-choco": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 22C18 18 23 16 32 16C41 16 46 18 46 22V46H18V22Z" fill="#E8B978" stroke="#8C5320" stroke-width="2.4"/>
-      <circle cx="27" cy="29" r="3.5" fill="#FCE89D"/><circle cx="37" cy="29" r="3.5" fill="#FCE89D"/>
-      <circle cx="27" cy="37" r="3.5" fill="#FCE89D"/><circle cx="37" cy="37" r="3.5" fill="#FCE89D"/>
       <path d="M23 26L41 40M23 34L41 26" stroke="#4D2614" stroke-width="2.4" stroke-linecap="round"/>
     </svg>`,
     "pizza-mix": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="32" cy="33" r="21" fill="#E6A95C" stroke="#8C4E1B" stroke-width="2.5"/>
       <circle cx="32" cy="33" r="17" fill="#F7D36C"/>
-      <circle cx="25" cy="28" r="3" fill="#D94532"/><circle cx="38" cy="29" r="3" fill="#D94532"/>
-      <circle cx="32" cy="39" r="3" fill="#D94532"/><circle cx="32" cy="26" r="2.5" fill="#478C46"/>
-      <path d="M15 33H49M32 16V50" stroke="#C98A3A" stroke-width="1.2" opacity="0.6"/>
     </svg>`,
     "pizza-honey": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="32" cy="33" r="21" fill="#E6A95C" stroke="#8C4E1B" stroke-width="2.5"/>
       <circle cx="32" cy="33" r="17" fill="#FCE179"/>
-      <path d="M22 28C27 24 37 32 42 27M21 37C27 33 36 41 43 36" stroke="#D9821E" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="28" cy="31" r="1" fill="#3A2518"/><circle cx="36" cy="34" r="1" fill="#3A2518"/>
     </svg>`,
     "pizza-curry": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="32" cy="33" r="21" fill="#E09B4B" stroke="#8C4E1B" stroke-width="2.5"/>
       <circle cx="32" cy="33" r="17" fill="#D6862B"/>
-      <circle cx="26" cy="28" r="2.8" fill="#B5402B"/><circle cx="38" cy="37" r="2.8" fill="#B5402B"/>
-      <circle cx="36" cy="27" r="2.2" fill="#FBE45B"/><circle cx="26" cy="38" r="2.2" fill="#FBE45B"/>
     </svg>`,
     "pudding-parfait": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M20 26H44L38 47H26L20 26Z" fill="#A66E43" stroke="#3A2518" stroke-width="2.2"/>
-      <path d="M29 47H35V53H29V47Z" fill="#EAE0D2" stroke="#3A2518" stroke-width="2"/>
-      <ellipse cx="32" cy="54" rx="11" ry="3" fill="#EAE0D2" stroke="#3A2518" stroke-width="2"/>
-      <path d="M24 20H40L42 27H22L24 20Z" fill="#F6C85A" stroke="#3A2518" stroke-width="2"/>
-      <path d="M24 20H40L40.5 23H23.5L24 20Z" fill="#5C2D16"/>
-      <circle cx="32" cy="14" r="3" fill="#C93838" stroke="#3A2518" stroke-width="1.5"/>
+      <circle cx="32" cy="14" r="3" fill="#C93838"/>
     </svg>`,
     "choco-parfait": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M20 25H44L38 47H26L20 25Z" fill="#4D2919" stroke="#3A2518" stroke-width="2.2"/>
-      <path d="M29 47H35V53H29V47Z" fill="#EAE0D2" stroke="#3A2518" stroke-width="2"/>
-      <ellipse cx="32" cy="54" rx="11" ry="3" fill="#EAE0D2" stroke="#3A2518" stroke-width="2"/>
-      <circle cx="32" cy="21" r="8" fill="#633622" stroke="#3A2518" stroke-width="2"/>
-      <path d="M24 19L19 15M40 19L45 15" stroke="#FCE89D" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="32" cy="12" r="3" fill="#C93838" stroke="#3A2518" stroke-width="1.5"/>
+      <circle cx="32" cy="12" r="3" fill="#C93838"/>
     </svg>`,
     "banana-parfait": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M20 26H44L38 47H26L20 26Z" fill="#FCE99F" stroke="#3A2518" stroke-width="2.2"/>
-      <path d="M29 47H35V53H29V47Z" fill="#EAE0D2" stroke="#3A2518" stroke-width="2"/>
-      <ellipse cx="32" cy="54" rx="11" ry="3" fill="#EAE0D2" stroke="#3A2518" stroke-width="2"/>
-      <path d="M23 26L18 14M41 26L46 14" stroke="#F8DB70" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="32" cy="22" r="6" fill="#FFFDF5" stroke="#3A2518" stroke-width="2"/>
     </svg>`,
     "ice-cream": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="32" cy="46" rx="20" ry="6" fill="#E3EDF2" stroke="#3A2518" stroke-width="2"/>
-      <path d="M35 28L47 16L50 19L38 31Z" fill="#D19456" stroke="#7A441A" stroke-width="1.8"/>
       <circle cx="26" cy="37" r="7" fill="#FFF8E3" stroke="#3A2518" stroke-width="2"/>
       <circle cx="37" cy="37" r="7" fill="#6B3E28" stroke="#3A2518" stroke-width="2"/>
     </svg>`,
     "coffee-jelly": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="32" cy="51" rx="21" ry="5" fill="#EFE8DE" stroke="#3A2518" stroke-width="2"/>
       <path d="M20 25H44L40 47H24L20 25Z" fill="#3B2316" stroke="#3A2518" stroke-width="2.2"/>
       <path d="M24 25C24 20 28 18 32 16C36 18 40 20 40 25Z" fill="#FFFDF7" stroke="#3A2518" stroke-width="2"/>
     </svg>`,
     "coffee-jelly-float": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="32" cy="51" rx="21" ry="5" fill="#EFE8DE" stroke="#3A2518" stroke-width="2"/>
       <path d="M20 25H44L40 47H24L20 25Z" fill="#3B2316" stroke="#3A2518" stroke-width="2.2"/>
       <circle cx="32" cy="22" r="8" fill="#FFF8E0" stroke="#3A2518" stroke-width="2"/>
+    </svg>`,
+    coffee: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="50" rx="19" ry="4.5" fill="#D8C5AE"/>
+      <path d="M16 25H44V38C44 45 38 49 30 49C22 49 16 45 16 38V25Z" fill="#FFFDF9" stroke="#3A2518" stroke-width="2.4"/>
+      <path d="M44 28H48C51 28 53 30 53 33C53 36 51 38 48 38H44" stroke="#3A2518" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="30" cy="25" rx="14" ry="4" fill="#4A2C1D" stroke="#3A2518" stroke-width="2"/>
+      <path d="M23 17C22 14 24 12 23 9M30 16C29 13 31 11 30 8M37 17C36 14 38 12 37 9" stroke="#8C6249" stroke-width="2" stroke-linecap="round"/>
+    </svg>`,
+    latte: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="51" rx="18" ry="4.5" fill="#D8C5AE"/>
+      <path d="M18 22H46L43 44C42.5 47.5 38 50 32 50C26 50 21.5 47.5 21 44L18 22Z" fill="#EFE0CD" stroke="#3A2518" stroke-width="2.4"/>
+      <path d="M19.5 31H44.5L43 43C42.5 46.5 38 49 32 49C26 49 21.5 46.5 21 43L19.5 31Z" fill="#8C583A"/>
+      <ellipse cx="32" cy="22" rx="14" ry="4" fill="#FFFDF9" stroke="#3A2518" stroke-width="2"/>
+      <path d="M27 22C29 20 35 20 37 22" stroke="#8C6249" stroke-width="2" stroke-linecap="round"/>
+    </svg>`,
+    tea: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="50" rx="19" ry="4.5" fill="#E3D4C3"/>
+      <path d="M16 26H44V37C44 44 38 48 30 48C22 48 16 44 16 37V26Z" fill="#FFFDF9" stroke="#6D4934" stroke-width="2.2"/>
+      <path d="M44 29H48C50.5 29 52 31 52 33.5C52 36 50.5 38 48 38H44" stroke="#6D4934" stroke-width="2.2"/>
+      <ellipse cx="30" cy="26" rx="14" ry="4" fill="#C97338" stroke="#6D4934" stroke-width="1.8"/>
+      <path d="M35 26L41 36" stroke="#8C6249" stroke-width="1.6"/>
+      <rect x="39" y="35" width="6" height="7" rx="1" fill="#F2D7B6" stroke="#6D4934" stroke-width="1.3"/>
+    </svg>`,
+    "cream-soda": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 22H43L40 48H24L21 22Z" fill="#32A87A" stroke="#265442" stroke-width="2.2"/>
+      <circle cx="32" cy="20" r="8" fill="#FFFDF5" stroke="#3A2518" stroke-width="2"/>
+      <circle cx="35" cy="12" r="3.2" fill="#C93838"/>
+    </svg>`,
+    cocktail: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 18H48L32 37L16 18Z" fill="#F4A57B" stroke="#3A2518" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M32 37V52M23 52H41" stroke="#3A2518" stroke-width="2.3" stroke-linecap="round"/>
+      <circle cx="43" cy="17" r="4" fill="#E8C65B" stroke="#3A2518" stroke-width="1.6"/>
+    </svg>`,
+    beer: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="19" y="20" width="23" height="32" rx="3" fill="#F2B830" stroke="#3A2518" stroke-width="2.3"/>
+      <path d="M42 25H47C49.5 25 51 27 51 30V40C51 43 49.5 45 47 45H42" stroke="#3A2518" stroke-width="2.3"/>
+      <path d="M18 20C18 15 23 13 27 15C29 12 35 12 37 15C40 14 43 16 43 20Z" fill="#FFFDF9" stroke="#3A2518" stroke-width="2"/>
+    </svg>`,
+    shochu: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 20H43L40 50H24L21 20Z" fill="#EBF4F8" stroke="#3A2518" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M22.5 32H41.5L40 49H24L22.5 32Z" fill="#D4E8F2"/>
+      <rect x="26" y="25" width="7" height="7" rx="1.5" transform="rotate(-12 26 25)" fill="#FFFFFF" stroke="#8FB4C7" stroke-width="1.5"/>
+    </svg>`,
+    highball: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 14H42L40 52H24L22 14Z" fill="#FBE59B" stroke="#3A2518" stroke-width="2.3" stroke-linejoin="round"/>
+      <circle cx="35" cy="22" r="4" fill="#F4C93B" stroke="#9D7214" stroke-width="1.5"/>
+      <circle cx="28" cy="36" r="1.5" fill="#FFFDF5"/><circle cx="34" cy="43" r="1.5" fill="#FFFDF5"/>
+    </svg>`,
+    wine: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 15H43C43 26 39 33 32 33C25 33 21 26 21 15Z" fill="#9E2A3B" stroke="#3A2518" stroke-width="2.2"/>
+      <path d="M32 33V52M23 52H41" stroke="#3A2518" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`,
+    bottle: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 11H36V20L41 26V52H23V26L28 20V11Z" fill="#5D3A24" stroke="#3A2518" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="26" y="31" width="12" height="12" rx="1.5" fill="#F5E6D0"/>
     </svg>`
   };
 
@@ -249,6 +275,7 @@
     filter: "all",
     activeItem: null,
     selectedVariantId: null,
+    selectedTemp: null,
     selectedTakeout: false,
     selectedDrinkId: null,
     selectedUpgradeId: "none",
@@ -258,7 +285,7 @@
 
   function loadMemo() {
     try {
-      const raw = sessionStorage.getItem("resan_order_memo_v1");
+      const raw = sessionStorage.getItem("resan_order_memo_v2");
       return raw ? JSON.parse(raw) : [];
     } catch (e) {
       return [];
@@ -267,7 +294,7 @@
 
   function saveMemo() {
     try {
-      sessionStorage.setItem("resan_order_memo_v1", JSON.stringify(state.memo));
+      sessionStorage.setItem("resan_order_memo_v2", JSON.stringify(state.memo));
     } catch (e) {
       // ignore
     }
@@ -292,6 +319,8 @@
     filterSet: document.getElementById("filterSet"),
     filterSalad: document.getElementById("filterSalad"),
     filterTakeout: document.getElementById("filterTakeout"),
+    filterNight: document.getElementById("filterNight"),
+    filterAlcohol: document.getElementById("filterAlcohol"),
     menuSections: document.getElementById("menuSections"),
     setGuideCard: document.getElementById("setGuideCard"),
     setGuideKicker: document.getElementById("setGuideKicker"),
@@ -329,6 +358,9 @@
     variantOptionGroup: document.getElementById("variantOptionGroup"),
     variantOptionLabel: document.getElementById("variantOptionLabel"),
     variantOptionPills: document.getElementById("variantOptionPills"),
+    tempOptionGroup: document.getElementById("tempOptionGroup"),
+    tempOptionLabel: document.getElementById("tempOptionLabel"),
+    tempOptionPills: document.getElementById("tempOptionPills"),
     takeoutOptionGroup: document.getElementById("takeoutOptionGroup"),
     takeoutOptionLabel: document.getElementById("takeoutOptionLabel"),
     takeoutOptionPills: document.getElementById("takeoutOptionPills"),
@@ -355,6 +387,7 @@
   };
 
   function formatYen(amount) {
+    if (amount === null || amount === undefined) return t("priceTbd");
     return "¥" + amount.toLocaleString("ja-JP");
   }
 
@@ -405,6 +438,8 @@
     el.filterSet.textContent = t("filterSet");
     el.filterSalad.textContent = t("filterSalad");
     el.filterTakeout.textContent = t("filterTakeout");
+    el.filterNight.textContent = t("filterNight");
+    el.filterAlcohol.textContent = t("filterAlcohol");
     el.emptyStateText.textContent = t("emptyText");
     el.resetFilterBtn.textContent = t("resetFilter");
 
@@ -503,6 +538,8 @@
     if (state.filter === "set") return Boolean(item.setEligible);
     if (state.filter === "salad") return Boolean(item.withSalad);
     if (state.filter === "takeout") return Boolean(item.takeoutOk);
+    if (state.filter === "night") return Boolean(item.isNight);
+    if (state.filter === "alcohol") return Boolean(item.isAlcohol);
     return true;
   }
 
@@ -534,7 +571,11 @@
       topTags.appendChild(soldBadge);
     } else if (item.badge && item.badge[lang]) {
       const badge = document.createElement("span");
-      badge.className = "item-badge" + (item.takeoutOk ? " is-takeout" : "");
+      let badgeCls = "item-badge";
+      if (item.takeoutOk) badgeCls += " is-takeout";
+      else if (item.isNight) badgeCls += " is-night";
+      else if (item.isAlcohol) badgeCls += " is-alcohol";
+      badge.className = badgeCls;
       badge.textContent = item.badge[lang];
       topTags.appendChild(badge);
     }
@@ -558,7 +599,7 @@
     bottom.className = "card-bottom";
 
     const price = document.createElement("span");
-    price.className = "card-price";
+    price.className = "card-price" + (item.price === null ? " is-tbd" : "");
     price.textContent = formatYen(item.price);
     bottom.appendChild(price);
 
@@ -581,12 +622,18 @@
     addBtn.addEventListener("click", (ev) => {
       ev.stopPropagation();
       if (item.soldOut) return;
-      if (item.setEligible || (item.variants && item.variants.length > 0) || item.takeoutOk) {
+      if (
+        item.setEligible ||
+        (item.variants && item.variants.length > 0) ||
+        (item.temps && item.temps.length > 0) ||
+        item.takeoutOk
+      ) {
         openDetailSheet(item);
       } else {
         addMemoEntry({
           item,
           variantId: null,
+          temp: null,
           takeout: false,
           drinkId: null,
           upgradeId: "none",
@@ -639,6 +686,11 @@
         note.className = "section-note-pill is-takeout";
         note.textContent = t("takeoutBadge");
         titleWrap.appendChild(note);
+      } else if (cat.id === "night") {
+        const note = document.createElement("span");
+        note.className = "section-note-pill is-night";
+        note.textContent = t("nightBadge");
+        titleWrap.appendChild(note);
       }
 
       const count = document.createElement("span");
@@ -666,6 +718,7 @@
   function computeActiveSheetTotal() {
     const item = state.activeItem;
     if (!item) return 0;
+    if (item.price === null || item.price === undefined) return null;
 
     let total = item.price;
     if (item.variants && item.variants.length > 0) {
@@ -694,6 +747,9 @@
     if (state.activeItem.soldOut) {
       el.addToMemoBtn.disabled = true;
       el.addToMemoBtn.textContent = t("soldOut");
+    } else if (total === null) {
+      el.addToMemoBtn.disabled = false;
+      el.addToMemoBtn.textContent = t("addToMemoPrefix");
     } else {
       el.addToMemoBtn.disabled = false;
       el.addToMemoBtn.textContent = `${t("addToMemoPrefix")}（${formatYen(total)}）`;
@@ -703,6 +759,7 @@
   function openDetailSheet(item) {
     state.activeItem = item;
     state.selectedVariantId = item.variants && item.variants.length > 0 ? item.variants[0].id : null;
+    state.selectedTemp = item.temps && item.temps.length > 0 ? item.temps[0] : null;
     state.selectedTakeout = false;
     state.selectedDrinkId = null;
     state.selectedUpgradeId = "none";
@@ -719,7 +776,11 @@
       el.detailBadges.appendChild(b);
     } else if (item.badge && item.badge[lang]) {
       const b = document.createElement("span");
-      b.className = "item-badge" + (item.takeoutOk ? " is-takeout" : "");
+      let cls = "item-badge";
+      if (item.takeoutOk) cls += " is-takeout";
+      else if (item.isNight) cls += " is-night";
+      else if (item.isAlcohol) cls += " is-alcohol";
+      b.className = cls;
       b.textContent = item.badge[lang];
       el.detailBadges.appendChild(b);
     }
@@ -754,6 +815,28 @@
       });
     } else {
       el.variantOptionGroup.classList.add("hidden");
+    }
+
+    // 温度選択（ホット / アイス）
+    if (item.temps && item.temps.length > 0) {
+      el.tempOptionGroup.classList.remove("hidden");
+      el.tempOptionLabel.textContent = t("tempOptionLabel");
+      el.tempOptionPills.replaceChildren();
+      item.temps.forEach((temp) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "option-pill" + (state.selectedTemp === temp ? " selected" : "");
+        pill.textContent = t(temp);
+        pill.addEventListener("click", () => {
+          state.selectedTemp = temp;
+          el.tempOptionPills.querySelectorAll(".option-pill").forEach((p, idx) => {
+            p.classList.toggle("selected", item.temps[idx] === temp);
+          });
+        });
+        el.tempOptionPills.appendChild(pill);
+      });
+    } else {
+      el.tempOptionGroup.classList.add("hidden");
     }
 
     // テイクアウト選択
@@ -825,7 +908,6 @@
       el.drinkSetPills.appendChild(pill);
     });
 
-    // ドリンクグレードアップ
     if (state.selectedDrinkId) {
       el.drinkUpgradeWrap.classList.remove("hidden");
       el.drinkUpgradeLabel.textContent = t("drinkUpgradeLabel");
@@ -846,7 +928,6 @@
       el.drinkUpgradeWrap.classList.add("hidden");
     }
 
-    // デザートセット
     el.dessertSetGroup.classList.remove("hidden");
     el.dessertSetLabel.textContent = t("dessertSetLabel");
     el.dessertSetPills.replaceChildren();
@@ -884,7 +965,8 @@
 
   function calculateEntryUnitPrice(entry) {
     const item = ITEMS.find((i) => i.id === entry.itemId);
-    if (!item) return 0;
+    if (!item) return { found: false, price: 0 };
+    if (item.price === null || item.price === undefined) return { found: true, price: null };
 
     let price = item.price;
     if (entry.variantId && item.variants) {
@@ -900,13 +982,14 @@
       const d = SETS.desserts.find((x) => x.id === entry.dessertId);
       if (d) price += d.price;
     }
-    return price;
+    return { found: true, price };
   }
 
-  function addMemoEntry({ item, variantId, takeout, drinkId, upgradeId, dessertId }) {
+  function addMemoEntry({ item, variantId, temp, takeout, drinkId, upgradeId, dessertId }) {
     const key = [
       item.id,
       variantId || "base",
+      temp || "notemp",
       takeout ? "takeout" : "eatin",
       drinkId || "nodrink",
       upgradeId || "none",
@@ -921,6 +1004,7 @@
         key,
         itemId: item.id,
         variantId: variantId || null,
+        temp: temp || null,
         takeout: Boolean(takeout),
         drinkId: drinkId || null,
         upgradeId: upgradeId || "none",
@@ -934,19 +1018,30 @@
     showToast(`${item.name[state.lang]} ${t("addedToast")}`);
   }
 
+  function formatMemoTotals(totalPrice, hasTbd) {
+    if (hasTbd && totalPrice === 0) return t("priceTbd");
+    if (hasTbd) return `${formatYen(totalPrice)}${t("memoTbdSuffix")}`;
+    return formatYen(totalPrice);
+  }
+
   function renderMemoBar() {
     let totalCount = 0;
     let totalPrice = 0;
+    let hasTbd = false;
 
     state.memo.forEach((entry) => {
-      const unit = calculateEntryUnitPrice(entry);
-      if (unit <= 0) return;
+      const res = calculateEntryUnitPrice(entry);
+      if (!res.found) return;
       totalCount += entry.qty;
-      totalPrice += unit * entry.qty;
+      if (res.price === null) {
+        hasTbd = true;
+      } else {
+        totalPrice += res.price * entry.qty;
+      }
     });
 
     el.memoCountBadge.textContent = String(totalCount);
-    el.memoBarTotal.textContent = formatYen(totalPrice);
+    el.memoBarTotal.textContent = formatMemoTotals(totalPrice, hasTbd);
     el.memoBarWrap.classList.toggle("hidden", totalCount === 0);
   }
 
@@ -965,6 +1060,7 @@
     const lang = state.lang;
     el.memoItemsList.replaceChildren();
     let totalPrice = 0;
+    let hasTbd = false;
 
     if (state.memo.length === 0) {
       const p = document.createElement("p");
@@ -979,8 +1075,12 @@
       const item = ITEMS.find((i) => i.id === entry.itemId);
       if (!item) return;
 
-      const unitPrice = calculateEntryUnitPrice(entry);
-      totalPrice += unitPrice * entry.qty;
+      const res = calculateEntryUnitPrice(entry);
+      if (res.price === null) {
+        hasTbd = true;
+      } else {
+        totalPrice += res.price * entry.qty;
+      }
 
       const row = document.createElement("div");
       row.className = "memo-row";
@@ -996,6 +1096,9 @@
       if (entry.variantId && item.variants) {
         const v = item.variants.find((x) => x.id === entry.variantId);
         if (v) details.push(v.label[lang]);
+      }
+      if (entry.temp) {
+        details.push(t(entry.temp));
       }
       if (item.takeoutOk) {
         details.push(entry.takeout ? t("takeout") : t("eatIn"));
@@ -1013,7 +1116,7 @@
         const ds = SETS.desserts.find((x) => x.id === entry.dessertId);
         if (ds) details.push(`${t("dessertSetTag")}: ${ds.label[lang]}`);
       }
-      details.push(formatYen(unitPrice * entry.qty));
+      details.push(res.price === null ? t("priceTbd") : formatYen(res.price * entry.qty));
 
       const meta = document.createElement("p");
       meta.className = "memo-row-meta";
@@ -1066,7 +1169,7 @@
       el.memoItemsList.appendChild(row);
     });
 
-    el.memoTotalPrice.textContent = formatYen(totalPrice);
+    el.memoTotalPrice.textContent = formatMemoTotals(totalPrice, hasTbd);
   }
 
   let toastTimer = null;
@@ -1115,6 +1218,7 @@
       addMemoEntry({
         item: state.activeItem,
         variantId: state.selectedVariantId,
+        temp: state.selectedTemp,
         takeout: state.selectedTakeout,
         drinkId: state.selectedDrinkId,
         upgradeId: state.selectedUpgradeId,

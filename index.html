@@ -64,6 +64,8 @@
         <button type="button" class="filter-chip" data-filter="set" id="filterSet">☕ セット対象</button>
         <button type="button" class="filter-chip" data-filter="salad" id="filterSalad">🥗 サラダ付き</button>
         <button type="button" class="filter-chip" data-filter="takeout" id="filterTakeout">🥡 TAKEOUT OK</button>
+        <button type="button" class="filter-chip" data-filter="night" id="filterNight">🌙 夜メニュー</button>
+        <button type="button" class="filter-chip" data-filter="alcohol" id="filterAlcohol">🍸 お酒・カクテル</button>
       </div>
     </nav>
 
@@ -168,6 +170,12 @@
         <div class="detail-option-group hidden" id="variantOptionGroup">
           <p class="option-label" id="variantOptionLabel">種類をお選びください</p>
           <div class="option-pills" id="variantOptionPills"></div>
+        </div>
+
+        <!-- 温度選択（ホット / アイス） -->
+        <div class="detail-option-group hidden" id="tempOptionGroup">
+          <p class="option-label" id="tempOptionLabel">温度をお選びください</p>
+          <div class="option-pills" id="tempOptionPills"></div>
         </div>
 
         <!-- テイクアウト選択（ピザメニュー） -->
