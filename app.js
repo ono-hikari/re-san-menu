@@ -366,6 +366,22 @@
     return ICONS[name] || ICONS.omurice;
   }
 
+  function renderItemMedia(container, item, eager) {
+    container.replaceChildren();
+    if (item && item.image) {
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.name[state.lang] || "";
+      img.loading = eager ? "eager" : "lazy";
+      img.addEventListener("error", () => {
+        container.innerHTML = getIconMarkup(item.icon);
+      });
+      container.appendChild(img);
+    } else {
+      container.innerHTML = getIconMarkup(item && item.icon);
+    }
+  }
+
   function renderHeaderAndFooter() {
     const lang = state.lang;
     document.documentElement.lang = lang;
@@ -456,7 +472,7 @@
     if (!item) return;
 
     const lang = state.lang;
-    el.featuredIllustration.innerHTML = getIconMarkup(item.icon);
+    renderItemMedia(el.featuredIllustration, item, true);
     el.featuredLabel.textContent = t("featuredLabel");
     el.featuredTitle.textContent = item.name[lang];
     el.featuredDesc.textContent = item.description[lang];
@@ -503,7 +519,7 @@
     const thumb = document.createElement("div");
     thumb.className = "card-thumb";
     thumb.setAttribute("aria-hidden", "true");
-    thumb.innerHTML = getIconMarkup(item.icon);
+    renderItemMedia(thumb, item, false);
 
     const info = document.createElement("div");
     info.className = "card-info";
@@ -693,7 +709,7 @@
     state.selectedDessertId = null;
 
     const lang = state.lang;
-    el.detailIllustration.innerHTML = getIconMarkup(item.icon);
+    renderItemMedia(el.detailIllustration, item, true);
 
     el.detailBadges.replaceChildren();
     if (item.soldOut) {

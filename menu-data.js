@@ -97,6 +97,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: { ja: "人気メニュー", en: "Popular" },
+    image: "images/omurice.jpg",
     icon: "omurice",
     soldOut: false
   },
@@ -113,6 +114,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/napolitan.jpg",
     icon: "napolitan",
     soldOut: false
   },
@@ -129,6 +131,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/curry-pasta.jpg",
     icon: "curry-pasta",
     soldOut: false
   },
@@ -145,6 +148,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/doria.jpg",
     icon: "doria",
     soldOut: false
   },
@@ -161,6 +165,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/seafood-doria.jpg",
     icon: "seafood-doria",
     soldOut: false
   },
@@ -177,6 +182,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/doria.jpg",
     icon: "curry-doria",
     soldOut: false
   },
@@ -193,6 +199,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/pilaf.jpg",
     icon: "pilaf",
     soldOut: false
   },
@@ -209,6 +216,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/curry-pilaf.jpg",
     icon: "curry-pilaf",
     soldOut: false
   },
@@ -227,6 +235,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/toast-butter.jpg",
     icon: "toast-butter",
     soldOut: false
   },
@@ -243,6 +252,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/toast-hamegg.jpg",
     icon: "toast-hamegg",
     soldOut: false
   },
@@ -259,6 +269,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/toast-cheese.jpg",
     icon: "toast-cheese",
     soldOut: false
   },
@@ -275,6 +286,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/toast-cinnamon.jpg",
     icon: "toast-cinnamon",
     soldOut: false
   },
@@ -291,6 +303,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/toast-pizza.jpg",
     icon: "toast-pizza",
     soldOut: false
   },
@@ -307,6 +320,7 @@ window.RESAN_ITEMS = [
     setEligible: true,
     takeoutOk: false,
     badge: null,
+    image: "images/toast-choco.jpg",
     icon: "toast-choco",
     soldOut: false
   },
@@ -325,6 +339,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: true,
     badge: { ja: "TAKEOUT OK!", en: "TAKEOUT OK!" },
+    image: "images/mix-pizza.jpg",
     icon: "pizza-mix",
     soldOut: false
   },
@@ -341,6 +356,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: true,
     badge: { ja: "TAKEOUT OK!", en: "TAKEOUT OK!" },
+    image: "images/honey-cheese-pizza.jpg",
     icon: "pizza-honey",
     soldOut: false
   },
@@ -357,6 +373,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: true,
     badge: { ja: "TAKEOUT OK!", en: "TAKEOUT OK!" },
+    image: "images/curry-pizza.jpg",
     icon: "pizza-curry",
     soldOut: false
   },
@@ -379,6 +396,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: false,
     badge: { ja: "プリンのみ ¥600", en: "Pudding Only ¥600" },
+    image: "images/pudding-parfait.jpg",
     icon: "pudding-parfait",
     soldOut: false
   },
@@ -395,6 +413,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: false,
     badge: null,
+    image: "images/choco-parfait.jpg",
     icon: "choco-parfait",
     soldOut: false
   },
@@ -411,6 +430,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: false,
     badge: null,
+    image: "images/banana-parfait.jpg",
     icon: "banana-parfait",
     soldOut: false
   },
@@ -432,6 +452,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: false,
     badge: null,
+    image: "images/ice-cream.jpg",
     icon: "ice-cream",
     soldOut: false
   },
@@ -450,6 +471,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: false,
     badge: null,
+    image: "images/coffee-jelly.jpg",
     icon: "coffee-jelly",
     soldOut: false
   },
@@ -466,6 +488,7 @@ window.RESAN_ITEMS = [
     setEligible: false,
     takeoutOk: false,
     badge: { ja: "おすすめ", en: "Recommended" },
+    image: "images/coffee-jelly-float.jpg",
     icon: "coffee-jelly-float",
     soldOut: false
   }
