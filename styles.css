@@ -1084,6 +1084,45 @@ button {
   color: var(--ink-secondary);
 }
 
+.memo-staff-bar {
+  margin-bottom: 12px;
+}
+
+.memo-staff-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: #fdf2e3;
+  border: 1.5px solid var(--accent-cocoa);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  min-height: 44px;
+}
+
+.memo-staff-btn.is-active {
+  background: var(--accent-cocoa);
+  color: #fffaf2;
+  border-color: var(--accent-cocoa-dark);
+}
+
+.memo-row-ja-sub {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-cocoa-dark);
+}
+
+.memo-sheet.is-staff-ja .memo-row-title {
+  font-size: 17px;
+}
+
+.memo-sheet.is-staff-ja .memo-row-meta {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
 .memo-items-list {
   display: flex;
   flex-direction: column;

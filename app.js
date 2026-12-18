@@ -302,6 +302,7 @@
     selectedDrinkId: null,
     selectedUpgradeId: "none",
     selectedDessertId: null,
+    memoStaffJa: false,
     memo: loadMemo()
   };
 
@@ -407,9 +408,12 @@
     dessertSetPills: document.getElementById("dessertSetPills"),
     addToMemoBtn: document.getElementById("addToMemoBtn"),
     memoBackdrop: document.getElementById("memoBackdrop"),
+    memoSheet: document.getElementById("memoSheet"),
     closeMemoBtn: document.getElementById("closeMemoBtn"),
     memoSheetTitle: document.getElementById("memoSheetTitle"),
     memoSheetHint: document.getElementById("memoSheetHint"),
+    memoStaffBar: document.getElementById("memoStaffBar"),
+    memoStaffToggleBtn: document.getElementById("memoStaffToggleBtn"),
     memoItemsList: document.getElementById("memoItemsList"),
     memoTotalLabel: document.getElementById("memoTotalLabel"),
     memoTotalPrice: document.getElementById("memoTotalPrice"),
@@ -418,13 +422,21 @@
     toast: document.getElementById("toast")
   };
 
-  function formatYen(amount) {
-    if (amount === null || amount === undefined) return t("priceTbd");
+  function tLang(lang, key) {
+    return UI_TEXT[lang][key];
+  }
+
+  function formatYenLang(amount, lang) {
+    if (amount === null || amount === undefined) return tLang(lang, "priceTbd");
     return "¥" + amount.toLocaleString("ja-JP");
   }
 
+  function formatYen(amount) {
+    return formatYenLang(amount, state.lang);
+  }
+
   function t(key) {
-    return UI_TEXT[state.lang][key];
+    return tLang(state.lang, key);
   }
 
   function getIconMarkup(name) {
@@ -1154,6 +1166,7 @@
   }
 
   function openMemoSheet() {
+    state.memoStaffJa = false;
     renderMemoSheetBody();
     el.memoBackdrop.classList.remove("hidden");
     el.memoBackdrop.setAttribute("aria-hidden", "false");
@@ -1164,8 +1177,81 @@
     el.memoBackdrop.setAttribute("aria-hidden", "true");
   }
 
+  function buildEntryDetails(entry, item, res, displayLang, includePrice) {
+    const details = [];
+    if (entry.variantId && item.variants) {
+      const v = item.variants.find((x) => x.id === entry.variantId);
+      if (v) details.push(v.label[displayLang]);
+    }
+    if (entry.temp) {
+      details.push(tLang(displayLang, entry.temp));
+    }
+    if (item.takeoutOk) {
+      if (entry.takeout) {
+        const fee = getContainerFee(item, true);
+        details.push(`${tLang(displayLang, "takeoutShort")}（+${formatYenLang(fee, displayLang)}）`);
+      } else {
+        details.push(tLang(displayLang, "eatInShort"));
+      }
+    }
+    if (item.sizeEligible && entry.sizeId) {
+      const sObj = PRICING.sizes.find((s) => s.id === entry.sizeId);
+      const sExtra = getSizeExtra(item, entry.sizeId, entry.takeout);
+      if (sObj) {
+        details.push(
+          sExtra > 0
+            ? `${sObj.label[displayLang]} (+${formatYenLang(sExtra, displayLang)})`
+            : sObj.label[displayLang]
+        );
+      }
+    }
+    if (entry.drinkId) {
+      const d = SETS.drinks.find((x) => x.id === entry.drinkId);
+      const u = SETS.drinkUpgrades.find((x) => x.id === entry.upgradeId);
+      if (d) {
+        let text = `${tLang(displayLang, "drinkSetTag")}: ${d.label[displayLang]}`;
+        if (u && u.extraPrice > 0) text += ` (${u.label[displayLang]})`;
+        details.push(text);
+      }
+    }
+    if (entry.dessertId) {
+      const ds = SETS.desserts.find((x) => x.id === entry.dessertId);
+      if (ds) details.push(`${tLang(displayLang, "dessertSetTag")}: ${ds.label[displayLang]}`);
+    }
+    if (includePrice) {
+      details.push(
+        res.price === null
+          ? tLang(displayLang, "priceTbd")
+          : formatYenLang(res.price * entry.qty, displayLang)
+      );
+    }
+    return details;
+  }
+
   function renderMemoSheetBody() {
-    const lang = state.lang;
+    const isStaffJa = state.lang === "en" && state.memoStaffJa;
+    const displayLang = isStaffJa ? "ja" : state.lang;
+
+    el.memoSheet.classList.toggle("is-staff-ja", isStaffJa);
+    el.memoStaffBar.classList.toggle("hidden", state.lang !== "en" || state.memo.length === 0);
+
+    if (state.lang === "en") {
+      el.memoStaffToggleBtn.classList.toggle("is-active", isStaffJa);
+      el.memoStaffToggleBtn.textContent = isStaffJa
+        ? "✓ スタッフ提示用：日本語表示中（Tap to return to English）"
+        : "🇯🇵 日本語で表示（店員さん提示用） / Show in Japanese";
+    }
+
+    el.memoSheetTitle.textContent = isStaffJa
+      ? "ご注文メモ（スタッフ確認用）"
+      : tLang(displayLang, "memoSheetTitle");
+    el.memoSheetHint.textContent = isStaffJa
+      ? "このままスタッフにお見せください。"
+      : tLang(displayLang, "memoSheetHint");
+    el.memoTotalLabel.textContent = tLang(displayLang, "memoTotalLabel");
+    el.clearMemoBtn.textContent = tLang(displayLang, "clearMemo");
+    el.doneMemoBtn.textContent = isStaffJa ? "メニューに戻る / Back" : tLang(displayLang, "doneMemo");
+
     el.memoItemsList.replaceChildren();
     let totalPrice = 0;
     let hasTbd = false;
@@ -1173,9 +1259,9 @@
     if (state.memo.length === 0) {
       const p = document.createElement("p");
       p.className = "empty-state";
-      p.textContent = t("memoEmpty");
+      p.textContent = tLang(displayLang, "memoEmpty");
       el.memoItemsList.appendChild(p);
-      el.memoTotalPrice.textContent = formatYen(0);
+      el.memoTotalPrice.textContent = formatYenLang(0, displayLang);
       return;
     }
 
@@ -1198,52 +1284,27 @@
 
       const title = document.createElement("p");
       title.className = "memo-row-title";
-      title.textContent = item.name[lang];
+      title.textContent = item.name[displayLang];
 
-      const details = [];
-      if (entry.variantId && item.variants) {
-        const v = item.variants.find((x) => x.id === entry.variantId);
-        if (v) details.push(v.label[lang]);
-      }
-      if (entry.temp) {
-        details.push(t(entry.temp));
-      }
-      if (item.takeoutOk) {
-        if (entry.takeout) {
-          const fee = getContainerFee(item, true);
-          details.push(`${t("takeoutShort")}（+${formatYen(fee)}）`);
-        } else {
-          details.push(t("eatInShort"));
-        }
-      }
-      if (item.sizeEligible && entry.sizeId) {
-        const sObj = PRICING.sizes.find((s) => s.id === entry.sizeId);
-        const sExtra = getSizeExtra(item, entry.sizeId, entry.takeout);
-        if (sObj) {
-          details.push(sExtra > 0 ? `${sObj.label[lang]} (+${formatYen(sExtra)})` : sObj.label[lang]);
-        }
-      }
-      if (entry.drinkId) {
-        const d = SETS.drinks.find((x) => x.id === entry.drinkId);
-        const u = SETS.drinkUpgrades.find((x) => x.id === entry.upgradeId);
-        if (d) {
-          let text = `${t("drinkSetTag")}: ${d.label[lang]}`;
-          if (u && u.extraPrice > 0) text += ` (${u.label[lang]})`;
-          details.push(text);
-        }
-      }
-      if (entry.dessertId) {
-        const ds = SETS.desserts.find((x) => x.id === entry.dessertId);
-        if (ds) details.push(`${t("dessertSetTag")}: ${ds.label[lang]}`);
-      }
-      details.push(res.price === null ? t("priceTbd") : formatYen(res.price * entry.qty));
-
+      const details = buildEntryDetails(entry, item, res, displayLang, true);
       const meta = document.createElement("p");
       meta.className = "memo-row-meta";
       meta.textContent = details.join(" ／ ");
 
       info.appendChild(title);
       info.appendChild(meta);
+
+      // 英語表示中もスタッフが一目で分かるよう日本語サブ表記を表示
+      if (state.lang === "en" && !isStaffJa) {
+        const jaDetails = buildEntryDetails(entry, item, res, "ja", false);
+        const jaSub = document.createElement("p");
+        jaSub.className = "memo-row-ja-sub";
+        jaSub.textContent =
+          jaDetails.length > 0
+            ? `日本語: ${item.name.ja}（${jaDetails.join(" ／ ")}）`
+            : `日本語: ${item.name.ja}`;
+        info.appendChild(jaSub);
+      }
 
       const controls = document.createElement("div");
       controls.className = "memo-row-controls";
@@ -1289,7 +1350,11 @@
       el.memoItemsList.appendChild(row);
     });
 
-    el.memoTotalPrice.textContent = formatMemoTotals(totalPrice, hasTbd);
+    el.memoTotalPrice.textContent = hasTbd && totalPrice === 0
+      ? tLang(displayLang, "priceTbd")
+      : hasTbd
+        ? `${formatYenLang(totalPrice, displayLang)}${tLang(displayLang, "memoTbdSuffix")}`
+        : formatYenLang(totalPrice, displayLang);
   }
 
   let toastTimer = null;
@@ -1305,6 +1370,7 @@
   function bindEvents() {
     el.langToggle.addEventListener("click", () => {
       state.lang = state.lang === "ja" ? "en" : "ja";
+      state.memoStaffJa = false;
       renderAll();
     });
 
@@ -1349,6 +1415,10 @@
     });
 
     el.openMemoBtn.addEventListener("click", openMemoSheet);
+    el.memoStaffToggleBtn.addEventListener("click", () => {
+      state.memoStaffJa = !state.memoStaffJa;
+      renderMemoSheetBody();
+    });
     el.closeMemoBtn.addEventListener("click", closeMemoSheet);
     el.doneMemoBtn.addEventListener("click", closeMemoSheet);
     el.memoBackdrop.addEventListener("click", (ev) => {
