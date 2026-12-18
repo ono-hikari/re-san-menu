@@ -16,7 +16,7 @@
       promoTitle: "ランチ・夜メニュー 大盛り＆テイクアウト案内",
       promoEatInTitle: "🍽️ 店内ご飲食（ランチ・夜）",
       promoEatInText: "大盛り +¥150 ／ 特盛 +¥300",
-      promoTakeoutTitle: "🥡 テイクアウト（ランチ・夜・ピザ・ドリンク）",
+      promoTakeoutTitle: "🥡 テイクアウト（ランチ［ドリア除く］・ピザ・ドリンク）",
       promoTakeoutText: "大盛り +¥200 ／ 特盛 +¥400",
       promoContainerText: "容器代：お食事 +¥100 ／ 飲み物 +¥50",
       filterAll: "すべて",
@@ -81,7 +81,7 @@
       promoTitle: "Lunch & Night Size-Up & Takeout Guide",
       promoEatInTitle: "🍽️ Dine-in (Lunch & Night)",
       promoEatInText: "Large +¥150 / Extra Large +¥300",
-      promoTakeoutTitle: "🥡 Takeout (Lunch, Night, Pizza & Drinks)",
+      promoTakeoutTitle: "🥡 Takeout (Lunch [excl. Doria], Pizza & Drinks)",
       promoTakeoutText: "Large +¥200 / Extra Large +¥400",
       promoContainerText: "Container fee: Food +¥100 / Drink +¥50",
       filterAll: "All",
@@ -730,7 +730,7 @@
         note.textContent = t("saladBadge");
         titleWrap.appendChild(note);
       }
-      if (cat.id === "lunch" || cat.id === "pizza" || cat.id === "night" || cat.id === "coffee" || cat.id === "tea" || cat.id === "float") {
+      if (cat.id === "pizza" || cat.id === "coffee" || cat.id === "tea" || cat.id === "float") {
         const takeoutPill = document.createElement("span");
         takeoutPill.className = "section-note-pill is-takeout";
         takeoutPill.textContent = t("takeoutBadge");
