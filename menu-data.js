@@ -823,8 +823,6 @@ window.RESAN_ITEMS = [
     icon: "ice-cream",
     soldOut: false
   },
-
-  // === Coffee Jelly ===
   {
     id: "coffee-jelly",
     category: "jelly",
