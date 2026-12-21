@@ -568,6 +568,7 @@ window.RESAN_ITEMS = [
     takeoutOk: true,
     takeoutType: "drink",
     badge: { ja: "Caravan", en: "Caravan" },
+    image: "images/coffee-cup.jpg",
     icon: "coffee",
     soldOut: false
   },
@@ -583,6 +584,7 @@ window.RESAN_ITEMS = [
     takeoutOk: true,
     takeoutType: "drink",
     badge: { ja: "Caravan", en: "Caravan" },
+    image: "images/coffee-cup.jpg",
     icon: "coffee",
     soldOut: false
   },
@@ -598,6 +600,7 @@ window.RESAN_ITEMS = [
     takeoutOk: true,
     takeoutType: "drink",
     badge: { ja: "Caravan", en: "Caravan" },
+    image: "images/coffee-cup.jpg",
     icon: "coffee",
     soldOut: false
   },
@@ -614,6 +617,7 @@ window.RESAN_ITEMS = [
     takeoutOk: true,
     takeoutType: "drink",
     badge: { ja: "No.13 スペシャルティ", en: "No.13 Specialty" },
+    image: "images/coffee-cup.jpg",
     icon: "coffee",
     soldOut: false
   },
@@ -630,6 +634,7 @@ window.RESAN_ITEMS = [
     takeoutOk: true,
     takeoutType: "drink",
     badge: { ja: "No.13 スペシャルティ", en: "No.13 Specialty" },
+    image: "images/coffee-cup.jpg",
     icon: "latte",
     soldOut: false
   },
@@ -680,6 +685,7 @@ window.RESAN_ITEMS = [
     ],
     takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
+    image: "images/ninas-tea.jpg",
     icon: "tea",
     soldOut: false
   },
@@ -698,6 +704,7 @@ window.RESAN_ITEMS = [
     ],
     takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
+    image: "images/ninas-tea.jpg",
     icon: "tea",
     soldOut: false
   },
@@ -716,6 +723,7 @@ window.RESAN_ITEMS = [
     ],
     takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
+    image: "images/ninas-tea.jpg",
     icon: "tea",
     soldOut: false
   },
@@ -734,6 +742,7 @@ window.RESAN_ITEMS = [
     ],
     takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
+    image: "images/ninas-tea.jpg",
     icon: "tea",
     soldOut: false
   },
@@ -752,6 +761,7 @@ window.RESAN_ITEMS = [
     ],
     takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
+    image: "images/ninas-tea.jpg",
     icon: "tea",
     soldOut: false
   },
@@ -770,11 +780,12 @@ window.RESAN_ITEMS = [
     ],
     takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
+    image: "images/ninas-tea.jpg",
     icon: "tea",
     soldOut: false
   },
 
-  // === ココアメニュー（テイクアウト可・容器代+¥50）===
+  // === ココアメニュー（店内のみ）===
   {
     id: "hot-cocoa",
     category: "cocoa",
@@ -784,8 +795,7 @@ window.RESAN_ITEMS = [
       en: "Rich, velvety hot cocoa topped generously with whipped cream."
     },
     price: null,
-    takeoutOk: true,
-    takeoutType: "drink",
+    takeoutOk: false,
     badge: { ja: "HOT", en: "HOT" },
     image: "images/hot-cocoa.jpg",
     icon: "coffee",
@@ -800,8 +810,7 @@ window.RESAN_ITEMS = [
       en: "Chilled rich cocoa crowned with whipped cream and cocoa powder."
     },
     price: null,
-    takeoutOk: true,
-    takeoutType: "drink",
+    takeoutOk: false,
     badge: { ja: "ICE", en: "ICE" },
     image: "images/ice-cocoa.jpg",
     icon: "coffee",

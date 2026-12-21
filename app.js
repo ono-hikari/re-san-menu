@@ -789,7 +789,7 @@
         note.textContent = t("saladBadge");
         titleWrap.appendChild(note);
       }
-      if (cat.id === "pizza" || cat.id === "coffee" || cat.id === "cocoa" || cat.id === "softdrink" || cat.id === "float") {
+      if (cat.id === "pizza" || cat.id === "coffee" || cat.id === "softdrink" || cat.id === "float") {
         const takeoutPill = document.createElement("span");
         takeoutPill.className = "section-note-pill is-takeout";
         takeoutPill.textContent = t("takeoutBadge");
