@@ -67,6 +67,7 @@ window.RESAN_CATEGORIES = [
   { id: "coffee", label: { ja: "珈琲", en: "Coffee" } },
   { id: "tea", label: { ja: "紅茶", en: "Tea" } },
   { id: "cocoa", label: { ja: "ココア", en: "Cocoa" } },
+  { id: "softdrink", label: { ja: "ソフトドリンク", en: "Soft Drinks" } },
   { id: "float", label: { ja: "フロート・すもも", en: "Floats & Plum" } },
   { id: "dessert", label: { ja: "デザート", en: "Dessert" } },
   { id: "jelly", label: { ja: "コーヒーゼリー", en: "Coffee Jelly" } },
@@ -663,7 +664,7 @@ window.RESAN_ITEMS = [
     soldOut: false
   },
 
-  // === 紅茶メニュー（NINA'S PARIS・テイクアウト可）===
+  // === 紅茶メニュー（NINA'S PARIS・店内のみ）===
   {
     id: "ninas-earl-grey",
     category: "tea",
@@ -677,8 +678,7 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
-    takeoutOk: true,
-    takeoutType: "drink",
+    takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -696,8 +696,7 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
-    takeoutOk: true,
-    takeoutType: "drink",
+    takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -715,8 +714,7 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
-    takeoutOk: true,
-    takeoutType: "drink",
+    takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -734,8 +732,7 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
-    takeoutOk: true,
-    takeoutType: "drink",
+    takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -753,8 +750,7 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
-    takeoutOk: true,
-    takeoutType: "drink",
+    takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -772,8 +768,7 @@ window.RESAN_ITEMS = [
       { id: "cup", price: 600, label: { ja: "1杯 カップ（¥600）", en: "Cup (¥600)" } },
       { id: "pot", price: 800, label: { ja: "2杯 ポット（¥800）", en: "Pot 2 cups (¥800)" } }
     ],
-    takeoutOk: true,
-    takeoutType: "drink",
+    takeoutOk: false,
     badge: { ja: "NINA'S PARIS", en: "NINA'S PARIS" },
     icon: "tea",
     soldOut: false
@@ -813,6 +808,162 @@ window.RESAN_ITEMS = [
     soldOut: false
   },
 
+  // === ソフトドリンク（テイクアウトOK・容器代+¥50）===
+  {
+    id: "sd-coffee-float",
+    category: "softdrink",
+    name: { ja: "コーヒーフロート", en: "Coffee Float" },
+    description: {
+      ja: "アイスコーヒーにバニラアイスを浮かべた定番フロート。",
+      en: "Chilled iced coffee topped with vanilla ice cream."
+    },
+    price: 680,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "coffee-float",
+    soldOut: false
+  },
+  {
+    id: "sd-cola-float",
+    category: "softdrink",
+    name: { ja: "コーラフロート", en: "Cola Float" },
+    description: {
+      ja: "しゅわっと爽快なコーラにバニラアイスをのせたフロート。",
+      en: "Classic cola topped with a scoop of vanilla ice cream."
+    },
+    price: 680,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "cola-float",
+    soldOut: false
+  },
+  {
+    id: "sd-iced-coffee",
+    category: "softdrink",
+    name: { ja: "アイスコーヒー", en: "Iced Coffee" },
+    description: {
+      ja: "すっきりとした味わいのアイスコーヒー。",
+      en: "Crisp, refreshing iced coffee."
+    },
+    price: 550,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "iced-coffee",
+    soldOut: false
+  },
+  {
+    id: "sd-ninas-iced-tea",
+    category: "softdrink",
+    name: { ja: "NINASアイスティー", en: "NINA'S Iced Tea" },
+    description: {
+      ja: "NINA'S の香り豊かなアイスティー。",
+      en: "Aromatic chilled NINA'S iced tea."
+    },
+    price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "iced-tea",
+    soldOut: false
+  },
+  {
+    id: "sd-cola",
+    category: "softdrink",
+    name: { ja: "コーラ", en: "Cola" },
+    description: {
+      ja: "冷たい炭酸のコーラ。",
+      en: "Chilled sparkling cola."
+    },
+    price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "cola",
+    soldOut: false
+  },
+  {
+    id: "sd-ginger-ale",
+    category: "softdrink",
+    name: { ja: "ジンジャーエール", en: "Ginger Ale" },
+    description: {
+      ja: "爽やかな喉ごしのジンジャーエール。",
+      en: "Refreshing sparkling ginger ale."
+    },
+    price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "ginger-ale",
+    soldOut: false
+  },
+  {
+    id: "sd-lemon-squash",
+    category: "softdrink",
+    name: { ja: "レモンスカッシュ", en: "Lemon Squash" },
+    description: {
+      ja: "レモンの酸味と炭酸が爽やかなレモンスカッシュ。",
+      en: "Zesty sparkling lemon squash."
+    },
+    price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "lemon-squash",
+    soldOut: false
+  },
+  {
+    id: "sd-melon-soda",
+    category: "softdrink",
+    name: { ja: "メロンソーダ", en: "Melon Soda" },
+    description: {
+      ja: "鮮やかな緑が懐かしいメロンソーダ。",
+      en: "Retro bright green sparkling melon soda."
+    },
+    price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "melon-soda",
+    soldOut: false
+  },
+  {
+    id: "sd-orange-juice",
+    category: "softdrink",
+    name: { ja: "オレンジジュース", en: "Orange Juice" },
+    description: {
+      ja: "フルーティーで飲みやすいオレンジジュース。",
+      en: "Refreshing orange juice."
+    },
+    price: 500,
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "orange-juice",
+    soldOut: false
+  },
+  {
+    id: "sd-oolong-green-tea",
+    category: "softdrink",
+    name: { ja: "烏龍茶／緑茶", en: "Oolong Tea / Green Tea" },
+    description: {
+      ja: "烏龍茶または緑茶をお選びいただけます。",
+      en: "Choose Oolong Tea or Green Tea."
+    },
+    price: 500,
+    variants: [
+      { id: "oolong", price: 500, label: { ja: "烏龍茶", en: "Oolong Tea" } },
+      { id: "greentea", price: 500, label: { ja: "緑茶", en: "Green Tea" } }
+    ],
+    takeoutOk: true,
+    takeoutType: "drink",
+    badge: null,
+    icon: "oolong-green",
+    soldOut: false
+  },
+
   // === フロート・すももドリンク（ノンアル3品テイクアウト可）===
   {
     id: "cream-soda-5colors",
@@ -846,9 +997,10 @@ window.RESAN_ITEMS = [
       en: "Sweet-tart house-pickled plum syrup cream soda topped with ice cream."
     },
     price: null,
+    hidePriceLabel: true,
     takeoutOk: true,
     takeoutType: "drink",
-    badge: { ja: "季節・すもも", en: "Plum Special" },
+    badge: { ja: "すもも", en: "Plum" },
     image: "images/sumomo-cream-soda.jpg",
     icon: "cream-soda",
     soldOut: false
@@ -862,9 +1014,10 @@ window.RESAN_ITEMS = [
       en: "Refreshing sparkling plum soda made with pickled plum syrup."
     },
     price: null,
+    hidePriceLabel: true,
     takeoutOk: true,
     takeoutType: "drink",
-    badge: { ja: "季節・すもも", en: "Plum Special" },
+    badge: { ja: "すもも", en: "Plum" },
     image: "images/sumomo-soda.jpg",
     icon: "cream-soda",
     soldOut: false
@@ -878,6 +1031,7 @@ window.RESAN_ITEMS = [
       en: "Refreshing pickled plum alcoholic sour (for guests 20+)."
     },
     price: null,
+    hidePriceLabel: true,
     isAlcohol: true,
     takeoutOk: false,
     badge: { ja: "お酒・すもも", en: "Alcohol / Plum" },
