@@ -36,8 +36,8 @@
       emptyText: "条件に合うメニューが見つかりませんでした。",
       resetFilter: "絞り込みを解除",
       setGuideKicker: "＼ ご一緒にいかがですか ／",
-      setGuideTitle: "ランチ・トースト お得なセット",
-      setGuideNote: "※ランチ・トースト各商品を開くと、そのままセットを追加できます。",
+      setGuideTitle: "ランチ・トースト・ピザ・夜メニュー お得なセット",
+      setGuideNote: "※ランチ・トースト・ピザ・夜メニューの各商品を開くと、そのままセットを追加できます。",
       drinkSetHeading: "ドリンクセット",
       drinkUpgrade1: "+100円でニナスのフレーバーティーに変更",
       drinkUpgrade2: "+350円でNo13の珈琲豆に変更",
@@ -101,8 +101,8 @@
       emptyText: "No items match your current filter.",
       resetFilter: "Reset filters",
       setGuideKicker: "Pair with your meal",
-      setGuideTitle: "Lunch & Toast Set Options",
-      setGuideNote: "Tap any Lunch or Toast item to attach Drink & Dessert sets.",
+      setGuideTitle: "Lunch, Toast, Pizza & Night Set Options",
+      setGuideNote: "Tap any Lunch, Toast, Pizza, or Night item to attach Drink & Dessert sets.",
       drinkSetHeading: "Drink Set",
       drinkUpgrade1: "+¥100 upgrade to NINA'S Flavored Tea",
       drinkUpgrade2: "+¥350 upgrade to No13 Coffee Beans",
@@ -713,6 +713,7 @@
     );
 
     let totalRendered = 0;
+    let hasSetEligibleRendered = false;
 
     visibleCategories.forEach((cat) => {
       const items = ITEMS.filter(
@@ -721,6 +722,9 @@
       if (items.length === 0) return;
 
       totalRendered += items.length;
+      if (items.some((item) => item.setEligible)) {
+        hasSetEligibleRendered = true;
+      }
 
       const section = document.createElement("section");
       section.className = "menu-section";
@@ -742,7 +746,7 @@
         note.textContent = t("saladBadge");
         titleWrap.appendChild(note);
       }
-      if (cat.id === "pizza" || cat.id === "coffee" || cat.id === "tea" || cat.id === "float") {
+      if (cat.id === "pizza" || cat.id === "coffee" || cat.id === "tea" || cat.id === "cocoa" || cat.id === "float") {
         const takeoutPill = document.createElement("span");
         takeoutPill.className = "section-note-pill is-takeout";
         takeoutPill.textContent = t("takeoutBadge");
@@ -775,6 +779,7 @@
     });
 
     el.emptyState.classList.toggle("hidden", totalRendered > 0);
+    el.setGuideCard.classList.toggle("hidden", !hasSetEligibleRendered);
   }
 
   function getContainerFee(item, takeout) {
